@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UyJoy — Ijara kvartiralar</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo">Uy<span>Joy</span></a>
+
+            <nav>
+                <a href="#home">Bosh sahifa</a>
+                <a href="#apartments">Kvartiralar</a>
+                <a href="#about">Biz haqimizda</a>
+                <a href="#contact">Aloqa</a>
+            </nav>
+
+            <button class="add-btn" onclick="openAddModal()">
+                + E'lon berish
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <span class="tag">ISHONCHLI IJARA PLATFORMASI</span>
+                <h1>O'zingizga mos <span>uy toping</span></h1>
+                <p>Orzuingizdagi kvartirani tez, oson va ishonchli toping.</p>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput"
+                           placeholder="Shahar yoki tuman nomi...">
+
+                    <select id="roomFilter">
+                        <option value="">Xonalar soni</option>
+                        <option value="1">1 xona</option>
+                        <option value="2">2 xona</option>
+                        <option value="3">3 xona</option>
+                        <option value="4">4 xona</option>
+                    </select>
+
+                    <select id="priceFilter">
+                        <option value="">Narx chegarasi</option>
+                        <option value="200">200$ gacha</option>
+                        <option value="400">400$ gacha</option>
+                        <option value="600">600$ gacha</option>
+                    </select>
+
+                    <button onclick="filterApartments()">Qidirish</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats container">
+            <div><h2>1200+</h2><p>Faol e'lonlar</p></div>
+            <div><h2>850+</h2><p>Mamnun mijozlar</p></div>
+            <div><h2>15+</h2><p>Shaharlar</p></div>
+            <div><h2>24/7</h2><p>Qo'llab-quvvatlash</p></div>
+        </section>
+
+        <section class="apartments container" id="apartments">
+            <div class="section-heading">
+                <div>
+                    <span class="tag">SIZ UCHUN</span>
+                    <h2>Ijara kvartiralar</h2>
+                    <p>Eng yaxshi takliflarni ko'rib chiqing.</p>
+                </div>
+
+                <select id="sortFilter" onchange="sortApartments()">
+                    <option value="default">Saralash</option>
+                    <option value="cheap">Arzonidan boshlab</option>
+                    <option value="expensive">Qimmatidan boshlab</option>
+                </select>
+            </div>
+
+            <div class="apartment-grid" id="apartmentGrid">
+
+                <article class="apartment-card"
+                         data-city="Toshkent Chilonzor"
+                         data-rooms="2" data-price="350">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+                         alt="Zamonaviy kvartira">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <span class="status">Ijara uchun</span>
+                            <button class="favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <h3>Zamonaviy 2 xonali kvartira</h3>
+                        <p>📍 Toshkent, Chilonzor</p>
+                        <div class="features">
+                            <span>🛏 2 xona</span>
+                            <span>🚿 1 hammom</span>
+                            <span>📐 65 m²</span>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>$350 <small>/ oy</small></h3>
+                            <button onclick="showDetails('Zamonaviy 2 xonali kvartira', 'Toshkent, Chilonzor', 350, '2 xona, 65 m², mebel va Wi-Fi mavjud.')">
+                                Batafsil
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="apartment-card"
+                         data-city="Andijon Markaz"
+                         data-rooms="3" data-price="250">
+                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+                         alt="Shinam kvartira">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <span class="status">Yangi</span>
+                            <button class="favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <h3>Shinam 3 xonali kvartira</h3>
+                        <p>📍 Andijon, Markaz</p>
+                        <div class="features">
+                            <span>🛏 3 xona</span>
+                            <span>🚿 1 hammom</span>
+                            <span>📐 80 m²</span>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>$250 <small>/ oy</small></h3>
+                            <button onclick="showDetails('Shinam 3 xonali kvartira', 'Andijon, Markaz', 250, '3 xona, 80 m², barcha sharoitlar mavjud.')">
+                                Batafsil
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="apartment-card"
+                         data-city="Samarqand Registon"
+                         data-rooms="1" data-price="180">
+                    <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+                         alt="Kichik kvartira">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <span class="status">Arzon narx</span>
+                            <button class="favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <h3>1 xonali qulay kvartira</h3>
+                        <p>📍 Samarqand, Registon</p>
+                        <div class="features">
+                            <span>🛏 1 xona</span>
+                            <span>🚿 1 hammom</span>
+                            <span>📐 42 m²</span>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>$180 <small>/ oy</small></h3>
+                            <button onclick="showDetails('1 xonali qulay kvartira', 'Samarqand, Registon', 180, '1 xona, 42 m², toza va shinam.')">
+                                Batafsil
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="apartment-card"
+                         data-city="Fargona Yangi bozor"
+                         data-rooms="2" data-price="220">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+                         alt="Oilaviy kvartira">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <span class="status">Yaxshi taklif</span>
+                            <button class="favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <h3>Oilaviy 2 xonali kvartira</h3>
+                        <p>📍 Farg'ona, Yangi bozor</p>
+                        <div class="features">
+                            <span>🛏 2 xona</span>
+                            <span>🚿 1 hammom</span>
+                            <span>📐 60 m²</span>
+                        </div>
+                        <div class="card-bottom">
+                            <h3>$220 <small>/ oy</small></h3>
+                            <button onclick="showDetails('Oilaviy 2 xonali kvartira', 'Farg‘ona, Yangi bozor', 220, '2 xona, 60 m², oilaviy yashash uchun qulay.')">
+                                Batafsil
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+            <p id="noResults" hidden>Qidiruv bo'yicha kvartira topilmadi.</p>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container about-content">
+                <div>
+                    <span class="tag">BIZ HAQIMIZDA</span>
+                    <h2>Uy topish endi yanada oson!</h2>
+                    <p>
+                        UyJoy — ijaraga kvartira izlayotgan insonlar va
+                        uyini ijaraga bermoqchi bo'lganlar uchun qulay platforma.
+                        Bizning maqsadimiz — sizga mos uyni tez topishga yordam berish.
+                    </p>
+                </div>
+                <div class="about-icon">🏡</div>
+            </div>
+        </section>
+
+        <section class="contact container" id="contact">
+            <h2>Biz bilan bog'laning</h2>
+            <p>Savollaringiz bo'lsa, bizga murojaat qiling.</p>
+            <a href="tel:+998900000000">📞 +998 90 000 00 00</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="#" class="logo">Uy<span>Joy</span></a>
+            <p>© 2026 UyJoy. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Kvartira haqida ma'lumot oynasi -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <button class="close" onclick="closeModal('detailsModal')">×</button>
+            <h2 id="detailTitle">Kvartira</h2>
+            <p id="detailLocation"></p>
+            <h3 id="detailPrice"></h3>
+            <p id="detailDescription"></p>
+            <a class="phone-btn" href="tel:+998900000000">📞 Telefon qilish</a>
+        </div>
+    </div>
+
+    <!-- E'lon qo'shish oynasi -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <button class="close" onclick="closeModal('addModal')">×</button>
+            <h2>Yangi e'lon joylashtirish</h2>
+
+            <form id="addForm">
+                <input type="text" id="newTitle" placeholder="Kvartira nomi" required>
+                <input type="text" id="newCity" placeholder="Shahar va manzil" required>
+                <input type="number" id="newRooms" placeholder="Xonalar soni" min="1" required>
+                <input type="number" id="newPrice" placeholder="Oylik narxi ($)" min="1" required>
+                <input type="url" id="newImage" placeholder="Rasm URL manzili" required>
+                <textarea id="newDescription" placeholder="Kvartira haqida ma'lumot" required></textarea>
+                <button type="submit">E'lonni joylashtirish</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
